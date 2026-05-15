@@ -1,0 +1,23 @@
+{
+  "name": "agentscope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI coding agent usage dashboard for Codex and Claude Code.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "scan": "npm run build && node dist/index.js scan",
+    "watch": "npm run build && node dist/index.js watch",
+    "serve": "npm run build && node dist/index.js serve"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "commander": "^14.0.0",
+    "dayjs": "^1.11.13",
+    "fast-glob": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3"
+  }
+}

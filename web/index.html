@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentScope Usage Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="heroEyebrow">本地用量看板</p>
+          <h1>AgentScope</h1>
+          <p class="hero-copy" data-i18n="heroCopy">
+            仅基于本机日志分析 Codex 和 Claude Code 的使用情况。
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-card nav-card">
+            <span class="meta-label" data-i18n="pricingNavLabel">价格设置</span>
+            <a class="nav-link-btn" href="/pricing.html" data-i18n="pricingNavButton">Model Pricing Settings</a>
+          </div>
+          <div class="meta-card language-card">
+            <span class="meta-label" data-i18n="languageLabel">语言</span>
+            <div class="language-switch">
+              <button id="langZh" class="lang-btn is-active" type="button">中文</button>
+              <button id="langEn" class="lang-btn" type="button">EN</button>
+            </div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label" data-i18n="generatedLabel">生成时间</span>
+            <strong id="generatedAt">-</strong>
+          </div>
+          <div class="meta-card warning-card">
+            <span class="meta-label" data-i18n="costNoteLabel">费用说明</span>
+            <strong id="costNote">Estimated only</strong>
+            <p id="costNoteDetail" class="cost-note-detail"></p>
+            <p id="priceStatusNote" class="price-status-note"></p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel filter-panel">
+          <div class="panel-head compact-head">
+            <div class="filters-head-row">
+              <div>
+                <h2 data-i18n="filtersTitle">筛选条件</h2>
+                <p data-i18n="filtersDesc">按 Agent、时间范围、项目和模型快速收敛视图</p>
+              </div>
+              <div class="filters-actions">
+                <button id="toggleFiltersBtn" class="utility-btn" type="button" data-i18n="filtersCollapse">
+                  收起筛选
+                </button>
+                <button id="resetFiltersBtn" class="utility-btn ghost-btn" type="button" data-i18n="filtersReset">
+                  重置筛选
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="filterSummary" class="filter-summary"></div>
+          <div id="filterStatsHint" class="filter-stats-hint"></div>
+          <div id="filterGrid" class="filter-grid">
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <h3 data-i18n="agentFilterTitle">Agent 视图</h3>
+                <p data-i18n="agentFilterDesc">先选择 Agent，再选择该 Agent 下的模型</p>
+              </div>
+              <div id="agentFilterBar" class="model-filter-bar compact-bar"></div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <h3 data-i18n="rangeFilterTitle">时间范围</h3>
+                <p data-i18n="rangeFilterDesc">快速查看最近 7 天、30 天或全部数据</p>
+              </div>
+              <div id="rangeFilterBar" class="model-filter-bar compact-bar"></div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <h3 data-i18n="projectFilterTitle">项目视图</h3>
+                <p data-i18n="projectFilterDesc">先收敛到某个项目，再看该项目下的模型与会话</p>
+              </div>
+              <div id="projectFilterBar" class="model-filter-bar compact-bar"></div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <h3 data-i18n="modelFilterTitle">模型视图</h3>
+                <p data-i18n="modelFilterDesc">默认显示总览，也可以切换到当前 Agent 下的单个模型</p>
+              </div>
+              <div id="modelFilterBar" class="model-filter-bar compact-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="panel-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <h2 data-i18n="dailyChartTitle">每日 Token 趋势</h2>
+              <p data-i18n="dailyChartDesc">按天查看输入、输出和推理 Token 变化</p>
+              <div id="dailyModeBar" class="mode-switch"></div>
+            </div>
+            <div id="dailyChart" class="chart"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <h2 data-i18n="modelChartTitle">模型分布</h2>
+              <p data-i18n="modelChartDesc">按总 Token 量展示主要模型</p>
+            </div>
+            <div id="modelChart" class="chart"></div>
+          </article>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="projectTableTitle">活跃项目</h2>
+              <p data-i18n="projectTableDesc">两个 Provider 下最活跃的工作区</p>
+            </div>
+            <div id="projectTable" class="table-wrap"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="sessionTableTitle">最近会话</h2>
+              <p data-i18n="sessionTableDesc">按最新结束时间展示会话和估算用量</p>
+            </div>
+            <div id="sessionTable" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-i18n="warningsTitle">警告</h2>
+            <p data-i18n="warningsDesc">宽松解析过程中的告警，例如无效 JSON 行</p>
+          </div>
+          <div id="warningsList" class="warning-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="/data.js"></script>
+    <script src="/data.raw.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

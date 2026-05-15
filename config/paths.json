@@ -1,0 +1,6 @@
+{
+  "codexSessions": "%USERPROFILE%\\.codex\\sessions",
+  "claudeProjects": "%USERPROFILE%\\.claude\\projects",
+  "generatedDir": "generated",
+  "cacheFile": "cache/scan-cache.json"
+}

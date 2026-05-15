@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentScope Model Pricing Settings</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="pricing-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow" id="pricingEyebrow">Model Pricing Settings</p>
+          <h1>AgentScope</h1>
+          <p class="hero-copy" id="pricingHeroCopy">
+            Read official pricing pages yourself, then maintain local model prices in
+            <code>config/pricing.json</code>.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-card nav-card">
+            <span class="meta-label" id="pricingBackLabel">Dashboard</span>
+            <a class="nav-link-btn" href="/index.html" id="pricingBackButton">Back to Usage Dashboard</a>
+          </div>
+          <div class="meta-card language-card">
+            <span class="meta-label" id="pricingLanguageLabel">Language</span>
+            <div class="language-switch">
+              <button id="pricingLangZh" class="lang-btn is-active" type="button">中文</button>
+              <button id="pricingLangEn" class="lang-btn" type="button">EN</button>
+            </div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label" id="pricingConfigLabel">Config File</span>
+            <strong>config/pricing.json</strong>
+          </div>
+          <div class="meta-card warning-card">
+            <span class="meta-label" id="pricingRuleLabel">Rule</span>
+            <strong id="pricingRuleTitle">Manual pricing only</strong>
+            <p class="cost-note-detail" id="pricingRuleDetail">
+              This page never fetches prices automatically. It only stores your local pricing
+              assumptions and rebuilds historical estimates.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="providerLinksTitle">Official Pricing Links</h2>
+            <p id="providerLinksDesc">Open the official provider page in your browser, verify the latest price, then fill it in manually.</p>
+          </div>
+          <div id="providerLinks" class="link-grid"></div>
+        </section>
+
+        <section class="panel" style="margin-top: 18px;">
+          <div class="panel-head">
+            <h2 id="pricingConfigTitle">Pricing Config</h2>
+            <p id="pricingConfigDesc">Add, edit, copy, import, export, reset, and save model pricing to your local config file.</p>
+          </div>
+
+          <div id="pricingStatus" class="status-banner">Loading pricing config...</div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-actions">
+              <button id="addEntryBtn" class="utility-btn" type="button">Add Model</button>
+              <button id="savePricingBtn" class="utility-btn" type="button">Save and Rebuild</button>
+              <button id="exportPricingBtn" class="utility-btn ghost-btn" type="button">Export pricing.json</button>
+              <label id="importPricingLabel" class="utility-btn ghost-btn" for="importPricingInput">Import pricing.json</label>
+              <input id="importPricingInput" type="file" accept=".json,application/json" />
+              <button id="resetPricingBtn" class="utility-btn ghost-btn" type="button">Restore Default Template</button>
+            </div>
+          </div>
+
+          <div class="pricing-table-wrap">
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th id="thProvider">Provider</th>
+                  <th id="thModelName">Model Name</th>
+                  <th id="thCurrency">Currency</th>
+                  <th id="thInputPrice">Input Price per 1M Tokens</th>
+                  <th id="thCachedInputPrice">Cached Input Price per 1M Tokens</th>
+                  <th id="thOutputPrice">Output Price per 1M Tokens</th>
+                  <th id="thReasoningPrice">Reasoning Price per 1M Tokens</th>
+                  <th id="thPricingUrl">Pricing URL</th>
+                  <th id="thSourceType">Source Type</th>
+                  <th id="thUpdatedAt">Updated At</th>
+                  <th id="thNotes">Notes</th>
+                  <th id="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pricingTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/pricing.js"></script>
+  </body>
+</html>
